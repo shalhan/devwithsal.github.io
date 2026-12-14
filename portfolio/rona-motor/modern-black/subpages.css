@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  --ink: #f5f1e9;
+  --ink2: #d4cec4;
+  --deep: #e5c99b;
+  --deep-dark: #f3dab0;
+  --muted: #bab2a4;
+  --border: #49433a;
+  --paper: #141310;
+  --white: #211e19;
+  --canvas: #1b1814;
+  --sage: #30291e;
+  --warm: #463722;
+}
+
+.island-nav, .island-nav.is-scrolled {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-inline: max(24px, calc((100vw - var(--max)) / 2));
+  justify-content: space-between;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: #141310;
+  box-shadow: none;
+}
+
+.logo-symbol, .demo-pill, .listing-page .demo-pill {
+  color: var(--deep);
+  background: #2b251b;
+}
+
+.listing-toolbar, .filter-panel, .listing-filter-panel, .listing-grid .car-card,
+.purchase-card, .related-card, .related-section, .visit-note, .detail-quick-facts,
+.specification-grid, .checklist-grid article, .transparency-note, dialog,
+.mobile-menu, .site-footer {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.nav-link, .filter-panel label, .listing-filters label, .listing-grid .list-price,
+.purchase-price, .related-price, .detail-intro h1, .detail-section-kicker {
+  color: var(--ink);
+}
+
+.filter-panel :is(input, select), .listing-filters :is(input, select),
+.detail-icon-button, .purchase-secondary, .related-card :is(.related-badge, .spec-pill) {
+  color: var(--ink);
+  background: var(--canvas);
+  border-color: var(--border);
+}
+
+.btn-primary, .listing-grid .list-detail, .btn-light {
+  background: var(--deep);
+  color: #21180d;
+  border-color: var(--deep);
+}
+
+.btn-primary:hover, .listing-grid .list-detail:hover, .btn-light:hover {
+  background: var(--deep-dark);
+  color: #21180d;
+}
+
+.listing-state, .seller-logo, .spec-pill, .card-badge, .gallery-photo-tag {
+  background: #34291d;
+  color: var(--deep);
+}

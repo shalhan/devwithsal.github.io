@@ -234,7 +234,7 @@ h2 { font-size: clamp(2.5rem, 4.7vw, 4.6rem); font-weight: 550; line-height: 1.0
   padding: 18px 0 12px;
 }
 .monitor {
-  width: min(62%, 810px);
+  width: min(69%, 920px);
   margin-inline: auto;
 }
 .monitor-screen {
@@ -325,7 +325,7 @@ h2 { font-size: clamp(2.5rem, 4.7vw, 4.6rem); font-weight: 550; line-height: 1.0
 .portfolio-caption span { margin-top: 3px; color: var(--muted); font-size: .86rem; }
 
 @media (max-width: 500px) {
-  .portfolio { width: calc(100% - 24px); }
+  .portfolio { width: 100%; }
 }
 
 @media (max-width: 380px) {
@@ -339,7 +339,7 @@ h2 { font-size: clamp(2.5rem, 4.7vw, 4.6rem); font-weight: 550; line-height: 1.0
 
 @media (max-width: 500px) {
   .portfolio-stage { padding-block: 10px 6px; }
-  .monitor { width: 68%; }
+  .monitor { width: calc(100% - 56px); }
   .monitor-screen { perspective: 520px; }
   .portfolio-slide[data-position="left"] { transform: translateX(-50%) rotateY(-28deg) translateX(-50%) scaleY(.93); }
   .portfolio-slide[data-position="right"] { transform: translateX(50%) rotateY(28deg) translateX(50%) scaleY(.93); }

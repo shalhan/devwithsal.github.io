@@ -1,74 +1,46 @@
-const portfolio = document.querySelector(".portfolio");
-const slides = Array.from(portfolio.querySelectorAll(".portfolio-slide"));
-const stage = portfolio.querySelector(".portfolio-stage");
-const arrows = portfolio.querySelectorAll(".portfolio-arrow");
-const caption = portfolio.querySelector(".portfolio-caption");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const positions = ["before", "left", "center", "right", "after"];
-let activeIndex = 0;
-let hovering = false;
-let timer;
+const preview = document.querySelector(".vehicle");
+const choices = document.querySelector(".choices");
+const photo = preview.querySelector("img");
+const vehicleName = preview.querySelector("h2");
+const spec = preview.querySelector("p");
+const price = preview.querySelector("strong");
 
-function scheduleSlide() {
-  clearTimeout(timer);
-  const paused = reducedMotion.matches || hovering || stage.matches(":focus-within") || document.hidden;
-  caption.setAttribute("aria-live", paused ? "polite" : "off");
-  if (!paused) timer = setTimeout(() => showSlide(activeIndex + 1), 3000);
+choices.hidden = false;
+choices.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const car = button.dataset;
+  choices.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+  button.setAttribute("aria-pressed", "true");
+  photo.src = "portfolio/rona-motor/next-chapter/assets/" + car.id + ".jpg";
+  photo.alt = car.name;
+  vehicleName.textContent = car.name;
+  spec.textContent = car.spec;
+  price.textContent = car.price;
+  preview.search = "?id=" + car.id;
+});
+
+const chatDock = document.querySelector(".chat-dock");
+const hero = document.querySelector(".hero");
+const contact = document.querySelector("#kontak");
+
+function updateFloating() {
+  const pastHero = hero.getBoundingClientRect().bottom <= 0;
+  const atContact = contact.getBoundingClientRect().top < window.innerHeight;
+  chatDock.inert = !pastHero || atContact;
 }
 
-function showSlide(index) {
-  const previousIndex = activeIndex;
-  const keepFocus = document.activeElement === slides[previousIndex].querySelector(".portfolio-link");
-  activeIndex = (index + slides.length) % slides.length;
-  slides.forEach((slide, slideIndex) => {
-    let distance = slideIndex - activeIndex;
-    if (distance > slides.length / 2) distance -= slides.length;
-    if (distance < -slides.length / 2) distance += slides.length;
-    slide.dataset.position = positions[Math.max(-2, Math.min(2, distance)) + 2];
-    slide.setAttribute("aria-hidden", String(distance !== 0));
-    slide.querySelector(".portfolio-link").tabIndex = distance === 0 ? 0 : -1;
-  });
-  const { project, view } = slides[activeIndex].dataset;
-  caption.querySelector("strong").textContent = project;
-  caption.querySelector("span").textContent = view;
-  if (keepFocus && activeIndex !== previousIndex) {
-    slides[activeIndex].querySelector(".portfolio-link").focus({ preventScroll: true });
-  }
-  scheduleSlide();
-}
+window.addEventListener("scroll", updateFloating, { passive: true });
+window.addEventListener("resize", updateFloating);
+window.addEventListener("pageshow", updateFloating);
+new ResizeObserver(updateFloating).observe(document.querySelector("main"));
+updateFloating();
 
-stage.addEventListener("click", event => {
-  const arrow = event.target.closest(".portfolio-arrow");
-  const side = event.target.closest(".portfolio-slide")?.dataset.position;
-  if (arrow) showSlide(activeIndex + Number(arrow.dataset.step));
-  else if (side === "left" || side === "right") {
-    event.preventDefault();
-    showSlide(activeIndex + (side === "left" ? -1 : 1));
+const catalog = document.querySelector(".catalog");
+window.addEventListener("message", event => {
+  if (event.source !== catalog.contentWindow) return;
+  if (location.protocol !== "file:" && event.origin !== location.origin) return;
+  if (event.data?.type === "rona-height" && Number.isFinite(event.data.height)) {
+    catalog.style.height = event.data.height + "px";
   }
 });
-
-stage.addEventListener("keydown", event => {
-  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-  if (!step) return;
-  event.preventDefault();
-  showSlide(activeIndex + step);
-});
-
-stage.addEventListener("pointerenter", event => {
-  if (event.pointerType !== "mouse") return;
-  hovering = true;
-  scheduleSlide();
-});
-stage.addEventListener("pointerleave", () => {
-  hovering = false;
-  scheduleSlide();
-});
-stage.addEventListener("focusin", scheduleSlide);
-stage.addEventListener("focusout", () => queueMicrotask(scheduleSlide));
-document.addEventListener("visibilitychange", scheduleSlide);
-reducedMotion.addEventListener("change", scheduleSlide);
-
-showSlide(0);
-slides.forEach(slide => { slide.hidden = false; });
-arrows.forEach(arrow => { arrow.hidden = false; });
-stage.classList.add("is-enhanced");

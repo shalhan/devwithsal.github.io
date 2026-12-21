@@ -1,0 +1,89 @@
+html { scroll-padding-bottom: 110px; }
+body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.bws-bar {
+  position: fixed;
+  z-index: 79;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 8px 8px 8px 16px;
+  border-radius: 16px;
+  box-sizing: border-box;
+  background: #222521;
+  color: #f7f3ed;
+  font: 500 14px/1.3 "Helvetica Neue", Arial, sans-serif;
+  box-shadow: 0 4px 18px #211e1a30;
+}
+.bws-bar a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.bws-bar .bws-return { color: white; white-space: nowrap; }
+.bws-bar .bws-contact { box-sizing: border-box; padding: 6px 14px; border-radius: 10px; font-weight: 650; background: #bdf0c9; color: #19352a; }
+.bws-bar a:hover { text-decoration: underline; }
+.bws-bar a:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+@media (max-width: 650px) {
+  .bws-bar { gap: 10px; padding-left: 10px; font-size: 13px; }
+  .bws-bar span { display: none; }
+  .bws-bar .bws-return::after { content: "Demo BuildWithSal"; display: block; font-size: .68rem; color: #c9d8ca; }
+  .bws-bar .bws-return { flex-direction: column; justify-content: center; align-items: start; }
+  .bws-bar .bws-contact { padding-inline: 10px; }
+}
+#inquiryClose span { font-size: 24px; line-height: 1; }
+#inquiryResult .bws-order {
+  display: block;
+  margin-top: 18px;
+  padding: 14px 0 0;
+  border-top: 1px solid #d3d7ce;
+  font-size: .92rem;
+  font-weight: 650;
+  color: #1f4632;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Reuse the catalog's own filters and card inside the landing page. */
+html.catalog-embed, .catalog-embed body.list-page {
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  scroll-padding: 0;
+}
+.catalog-embed body > :not(main),
+.catalog-embed .listing-main :is(.breadcrumb, .listing-note, .filters-panel, .results-toolbar, .active-chips, .load-more-area) {
+  display: none;
+}
+.catalog-embed .list-page .listing-main,
+.catalog-embed .list-page .listing-main .container,
+.catalog-embed .list-page .catalog-shell {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+.catalog-embed .listing-results .listing-grid { grid-template-columns: 1fr; }
+.catalog-embed #budgetPreview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font: 600 14px/1.3 "Helvetica Neue", Arial, sans-serif;
+}
+.catalog-embed #budgetSelect {
+  min-width: 0;
+  height: 46px;
+  padding: 0 10px;
+  border: 1px solid #a5a999;
+  border-radius: 10px;
+  background: white;
+  font: inherit;
+}
+
+.catalog-embed .list-card { box-shadow: none; }
+.catalog-embed .list-fav { display: none; }

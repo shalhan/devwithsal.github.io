@@ -405,7 +405,18 @@
 }
 .listing-grid .list-price-label { display: block; }
 .listing-grid .list-price { font-size: 20px; line-height: 28px; }
-.listing-grid .list-detail { min-height: 40px; padding: 8px 12px; font-size: 14px; line-height: 20px; flex: none; }
+.listing-grid .list-detail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.listing-grid .list-detail:hover { text-decoration-thickness: 2px; }
 .listing-grid .list-price-note { display: none; }
 .listing-grid .listing-empty { grid-column: 1 / -1; }
 .listing-grid .listing-skeleton { min-height: 340px; }
@@ -475,6 +486,11 @@
 }
 
 </style>
+  <link rel="stylesheet" href="../../../demo-bar.css">
+  <script>
+    const embedded = window !== window.top && new URLSearchParams(location.search).get("embed") === "1";
+    if (embedded) document.documentElement.classList.add("catalog-embed");
+  </script>
 </head>
 <body class="list-page">
   <a class="skip-link" href="#konten">Lewati navigasi</a>
@@ -560,6 +576,10 @@
           <p class="sidebar-note"><i class="ph ph-info" aria-hidden="true"></i> Stok, harga, dan spesifikasi hanya untuk demo desain.</p>
         </aside>
         <div class="listing-results">
+          <div id="budgetPreview" hidden>
+            <label for="budgetSelect">Harga mobil</label>
+            <select id="budgetSelect"></select>
+          </div>
           <div class="results-toolbar">
             <div class="results-heading"><h1 class="results-count" id="resultCount">Pilihan mobil</h1><span class="results-hint" id="resultHint" aria-live="polite">Memuat pilihan mobil...</span></div>
             <div class="results-actions"><button class="mobile-filter-button" type="button" id="openFilters" aria-controls="filtersPanel" aria-expanded="false"><i class="ph ph-sliders-horizontal" aria-hidden="true"></i> Filter <span id="activeFilterCount" class="filter-bubble" hidden></span></button><label for="sortSelect">Urutkan</label><select id="sortSelect"><option value="newest">Tahun terbaru</option><option value="priceLow">Harga terendah</option><option value="priceHigh">Harga tertinggi</option><option value="kmLow">Kilometer terendah</option></select></div>
@@ -657,7 +677,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')expandBrand(null,fal
 function cardHTML(c){const heart=favs.has(c.id);return `<article class="list-card" aria-label="${escapeHTML(c.name)}">
   <div class="list-photo"><img src="${c.img}" loading="eager" alt="Ilustrasi foto ${escapeHTML(c.name)} di studio, bukan stok kendaraan nyata" width="512" height="512"><span class="list-year">${c.year}</span><button type="button" class="list-fav ${heart?'is-active':''}" data-fav="${c.id}" aria-pressed="${heart}" aria-label="${heart?'Hapus dari':'Tambahkan ke'} favorit: ${escapeHTML(c.name)}"><i class="ph ${heart?'ph-heart-fill':'ph-heart'}" aria-hidden="true"></i></button></div>
   <div class="list-info"><div class="list-tag">${c.type} · ${escapeHTML(c.label)}</div><h3>${escapeHTML(c.name)}</h3><p class="list-trim">${escapeHTML(c.trim)}</p><div class="list-specs"><span><i class="ph ph-gauge" aria-hidden="true"></i>${format(c.km)} km</span><span><i class="ph ph-gear" aria-hidden="true"></i>${c.trans}</span><span><i class="ph ph-gas-pump" aria-hidden="true"></i>${c.fuel}</span></div></div>
-  <div class="list-price-block"><div><span class="list-price-label">Harga ilustrasi</span><div class="list-price">${money(c.price)}</div></div><a class="btn btn-primary list-detail" href="detail.html?id=${encodeURIComponent(c.id)}">Lihat detail <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a><span class="list-price-note">Unit contoh untuk demo</span></div>
+  <div class="list-price-block"><div><span class="list-price-label">Harga ilustrasi</span><div class="list-price">${money(c.price)}</div></div><a class="list-detail" href="detail.html?id=${encodeURIComponent(c.id)}">Detail mobil <span aria-hidden="true">→</span></a><span class="list-price-note">Unit contoh untuk demo</span></div>
 </article>`;}
 function updateQuery(){const f=getFilters(),p=new URLSearchParams();if(f.q)p.set('q',f.q);
  f.brands.forEach(v=>p.append('brand',v));f.models.forEach(m=>p.append('model',`${m.brand}:${m.name}`));f.types.forEach(t=>p.append('type',t));
@@ -709,8 +729,44 @@ function initQuery(){
  const y=p.get('year');if(['2020','2021','2022'].includes(y))document.querySelector('#yearSelect').value=y;
  const sort=p.get('sort');if(['newest','priceLow','priceHigh','kmLow'].includes(sort))sortEl.value=sort;
 }
-initQuery();setTimeout(render,120);
+initQuery();
+if (embedded) {
+  const selector = document.querySelector("#budgetSelect");
+  document.querySelector("#budgetPreview").hidden = false;
+  for (const radio of form.querySelectorAll('[name="budget"]')) {
+    if (radio.value !== "all") {
+      selector.add(new Option(radio.parentElement.textContent, radio.value, false, radio.checked));
+    }
+  }
+
+  function showPreview() {
+    form.elements.budget.value = selector.value;
+    const results = applyFilters();
+    if (!results.length) {
+      resultEl.textContent = "Belum ada mobil yang sesuai.";
+      resultEl.setAttribute("aria-busy", "false");
+      return;
+    }
+    resultEl.innerHTML = cardHTML(results[0]);
+    resultEl.querySelector(".list-detail").target = "_top";
+    resultEl.setAttribute("aria-busy", "false");
+  }
+  selector.addEventListener("change", showPreview);
+  showPreview();
+  const catalog = document.querySelector(".listing-main");
+  new ResizeObserver(() => {
+    parent.postMessage({ type: "rona-height", height: catalog.offsetHeight + 12 }, "*");
+  }).observe(catalog);
+} else {
+  setTimeout(render, 120);
+}
 
 </script>
+  <aside class="bws-bar" aria-label="Demo BuildWithSal">
+    <a class="bws-return" href="../../../index.html#proyek">← Kembali</a>
+    <span>Demo showroom oleh BuildWithSal</span>
+    <a class="bws-contact" href="https://wa.me/6285742222844?text=Halo%20Sal%2C%20saya%20sudah%20coba%20demo%20Rona%20Motor.%20Saya%20tertarik%20bikin%20katalog%20seperti%20ini%20untuk%20showroom%20saya.%20Berapa%20biayanya%3F" target="_blank" rel="noopener" data-whatsapp-cta="demo_mobil">Saya mau website seperti ini ↗</a>
+  </aside>
+  <script src="../../../whatsapp-tracking.js" defer></script>
 </body>
 </html>

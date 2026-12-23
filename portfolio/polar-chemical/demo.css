@@ -1,0 +1,11 @@
+/* Khusus portfolio: dialog contoh pesan WhatsApp. */
+.wa-demo{width:min(480px,calc(100vw - 32px));padding:28px;border:0;border-radius:8px;color:var(--ink)}
+.wa-demo::backdrop{background:#0a1f4ab3}
+.wa-demo h2{font-size:26px;line-height:1.15}
+.wa-demo p{margin-top:12px;color:var(--soft)}
+.wa-demo blockquote{margin:18px 0 12px;padding:14px 18px;background:var(--mist);border-radius:14px 14px 14px 0}
+.wa-demo form{margin-top:12px}
+.wa-demo button{font:inherit;font-weight:700;border:0;cursor:pointer}
+/* Footer navy menyambung sampai belakang bar demo. */
+body{padding-bottom:0}
+.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}

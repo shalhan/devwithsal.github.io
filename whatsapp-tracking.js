@@ -32,7 +32,7 @@
     }
   }
 
-  const leadPlacements = new Set(["hero", "floating", "contact"]);
+  const leadPlacements = new Set(["hero", "floating", "contact", "paket_landing", "paket_katalog", "paket_booking"]);
   document.querySelectorAll("[data-whatsapp-cta]").forEach(link => {
     link.addEventListener("click", () => {
       const placement = link.dataset.whatsappCta;

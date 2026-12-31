@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Rangka Rupa kontraktor</title>
+<meta name="claude:search" content="Contoh website kontraktor fiktif untuk rumah, gedung, dan villa. Pengunjung menggeser gambar kerja menjadi bangunan jadi, membongkar model rumah per lapisan untuk melihat jasa, menyaring portfolio, lalu menyusun pesan WhatsApp. Tampilannya biru cetak biru dan putih dengan render arsitektur besar.">
+<meta name="description" content="Kontraktor rumah, gedung, dan villa. Lihat portfolio dan konsultasi lewat WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" href="img/villa.webp">
+<style>
+@font-face{font-family:"Host Grotesk";src:url(img/host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{color-scheme:light;--b:#1c3d70;--b2:#15305a;--ink:#10161f;--soft:#525d6b;--line:#d3dae3;--pale:#eef2f6;--g:max(5vw,18px);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:36px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 "Host Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(43px,5.3vw,84px)}h2{font-size:clamp(36px,4.6vw,68px)}h3{font-weight:500;letter-spacing:-.02em;line-height:1.15}
+img{display:block;max-width:100%}a{color:inherit}button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.band{padding:clamp(72px,9vw,150px) var(--g)}.in{max-width:1320px;margin:auto}
+.blue{background:var(--b);color:#fff}
+.wa{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px 0 20px;border-radius:99px;background:#fff;color:var(--b);font-weight:600;font-size:18px;text-decoration:none;transition:background .2s,color .2s}
+.wa svg{width:24px;height:24px;flex:none}.wa:hover{background:#dbe6f5}
+.wa.dark{background:var(--b);color:#fff}.wa.dark:hover{background:var(--b2)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}.logo svg{width:28px;height:28px}
+
+/* geser gambar kerja -> bangunan jadi. --x = batas dalam persen */
+.wipe{position:relative;overflow:hidden;background:var(--b);--x:50%}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.wipe .jadi{clip-path:inset(0 0 0 var(--x))}
+.knob{position:absolute;top:0;bottom:0;left:var(--x);width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;color:#fff}
+.knob:before{content:"";position:absolute;inset:0 auto 0 21px;width:2px;background:#fff}
+.knob i{position:absolute;left:-6px;bottom:clamp(70px,16%,150px);width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--b);box-shadow:0 2px 14px #0a1a3340}.knob svg{width:26px}
+.knob:focus-visible{outline:0}.knob:focus-visible i{outline:3px solid #fff;outline-offset:3px}
+
+.hero{position:relative;color:#fff;background:var(--b)}
+.hero .wipe{height:max(620px,min(100svh,960px))}
+.hero .wipe img{object-position:8% 100%}
+.hero .garis{-webkit-mask:var(--mk);mask:var(--mk);--mk:radial-gradient(ellipse 36% 50% at 13% 38%,#0002 62%,#000 100%)}
+.top{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px var(--g)}
+.top nav{display:flex;gap:34px}.top nav a{text-decoration:none;padding:10px 0;font-weight:500}.top nav a:hover,.foot nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.say{position:absolute;z-index:2;left:var(--g);top:clamp(104px,15vh,150px);width:min(39vw,640px);pointer-events:none}
+.say p{font-size:clamp(17px,1.35vw,20px);margin:22px 0 28px;max-width:21em}.say .wa{pointer-events:auto}
+.cap{position:absolute;z-index:2;bottom:24px;font-size:15px;font-weight:500;pointer-events:none}.cap.l{left:var(--g)}.cap.r{right:var(--g);text-align:right}
+
+.bar{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;padding:0 var(--g);background:#fff;border-bottom:1px solid var(--line);transform:translateY(-102%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s}
+.bar.on{transform:none;visibility:visible}.bar nav{display:flex;gap:30px}.bar nav a{text-decoration:none;font-weight:500;padding:10px 0}.bar nav a:hover{color:var(--b)}
+.bar .wa{min-height:44px;font-size:16px;padding:0 18px 0 14px}.bar .wa svg{width:20px;height:20px}.bar.quiet .wa{visibility:hidden}
+
+.jasa .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(24px,4vw,72px);align-items:start}
+.jasa h2{margin-bottom:clamp(32px,4vw,60px)}
+.jasa li{border-top:1px solid var(--line)}.jasa li:last-child{border-bottom:1px solid var(--line)}
+.jasa li button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:68px;font-size:clamp(22px,2vw,29px);font-weight:500;letter-spacing:-.025em;color:var(--soft);transition:color .2s}
+.jasa li button:hover,.jasa li button[aria-expanded=true]{color:var(--b)}
+.jasa li button:after{content:"";width:11px;height:11px;border:2px solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .3s;flex:none;margin-right:4px}.jasa li button[aria-expanded=true]:after{transform:rotate(225deg) translate(-3px,-3px)}
+.jasa li div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}.jasa li div>section{overflow:hidden;visibility:hidden;transition:visibility .4s}
+.jasa li.on div{grid-template-rows:1fr}.jasa li.on section{visibility:visible}
+.jasa li p{max-width:34em;color:var(--soft);padding-bottom:10px}.jasa li section a{display:inline-block;padding:8px 0 24px;color:var(--b);font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
+.model{position:sticky;top:90px;aspect-ratio:1/1.04}
+.lap{position:absolute;left:4%;width:92%;bottom:0;aspect-ratio:7/6;transition:transform .9s var(--ease)}
+.lap img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}.lap .w{opacity:0}.lap.w1 .w{opacity:1}
+.model figcaption{position:absolute;right:0;top:0;font-size:15px;color:var(--soft);text-align:right}
+
+.kerja{padding-bottom:clamp(80px,10vw,170px)}
+.kh{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between;margin-bottom:clamp(32px,4vw,60px)}
+.fil{display:flex;flex-wrap:wrap;gap:8px}.fil button{min-height:46px;padding:0 20px;border-radius:99px;border:1px solid #ffffff70;font-weight:500}.fil button:hover{background:#ffffff1c}.fil button[aria-pressed=true]{background:#fff;color:var(--b);border-color:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,48px);align-items:start}
+.cols>div{display:grid;gap:clamp(36px,4.5vw,72px)}
+.card{display:block;width:100%}.card[hidden]{display:none}
+.card .wipe{aspect-ratio:var(--r,3/2);outline:1px solid #ffffff38;outline-offset:-1px}.card .wipe img{transition:transform 1.2s var(--ease)}.card:hover .wipe img{transform:scale(1.025)}
+.card .wipe:after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;opacity:var(--o,1)}
+.card b{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-weight:500;font-size:clamp(23px,2vw,30px);letter-spacing:-.025em;line-height:1.2;margin-top:16px}
+.card span{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:5px;color:#d5e0ef;font-size:16px}
+.card:hover b em{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.card em{font-style:normal}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0a1a33}
+.dw{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);min-height:100%}
+.dw .wipe{height:100dvh;position:sticky;top:0}.dw .cap{color:#fff}.dw .cap.l{left:24px}.dw .cap.r{right:24px;text-shadow:0 1px 8px #0009}
+.di{display:flex;flex-direction:column;padding:22px 32px 32px}.dn{display:flex;gap:8px;justify-content:flex-end;margin-bottom:auto}
+.dn button{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}.dn button:hover{background:var(--pale)}.dn svg{width:20px}
+.di h3{font-size:clamp(34px,3vw,46px);font-weight:400;letter-spacing:-.035em;margin:40px 0 14px}.di p{color:var(--soft)}
+.di dl{margin:26px 0 30px;border-top:1px solid var(--line)}.di dl div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--line)}.di dt{color:var(--soft)}.di dd{text-align:right;font-weight:500}
+.di .wa{justify-content:center}
+
+.tahap .kh p{max-width:25em;color:var(--soft)}
+.tahap li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px clamp(20px,4vw,64px);align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.tahap li:last-child{border-bottom:1px solid var(--line)}
+.tahap h3{font-size:23px}.tahap li p{color:var(--soft);font-size:16px;margin-top:4px}
+.rel{position:relative;height:44px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%)}
+.rel i{position:absolute;top:6px;bottom:6px;left:calc(var(--a)*3.125%);width:calc(var(--n)*3.125%);background:var(--b);border-radius:2px}
+.rel span{position:absolute;top:50%;transform:translateY(-50%);left:calc((var(--a) + var(--n))*3.125% + 10px);font-size:15px;font-weight:500;white-space:nowrap;background:#fff;padding:0 4px}.rel.k span{left:auto;right:calc((32 - var(--a))*3.125% + 10px)}
+
+.tanya{background:var(--pale)}.tanya .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(24px,5vw,90px)}
+details{border-top:1px solid #c3ccd7}details:last-child{border-bottom:1px solid #c3ccd7}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:12px 0;font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.25}summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:16px;height:16px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}details[open] summary:after{background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+details p{color:var(--soft);max-width:38em;padding:0 40px 24px 0}
+
+.pesan .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,110px);align-items:end}
+.pesan h2{grid-column:1/-1;max-width:11em}
+fieldset{border:0;margin:0 0 28px;padding:0}legend,.lab{display:block;padding:0;margin-bottom:12px;font-weight:500}
+.pil{display:flex;flex-wrap:wrap;gap:8px}.pil label{position:relative;cursor:pointer}.pil input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.pil span{display:flex;align-items:center;min-height:46px;padding:0 19px;border:1px solid #ffffff70;border-radius:99px}.pil label:hover span{background:#ffffff1c}.pil input:checked+span{background:#fff;color:var(--b);font-weight:600}.pil input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+.pesan input[type=text]{width:100%;height:54px;border:0;border-bottom:1px solid #ffffff90;background:none;font-size:20px;border-radius:0;padding:0}.pesan input[type=text]::placeholder{color:#b9c9df}.pesan input[type=text]:focus{outline:0;border-bottom:2px solid #fff}
+.lab{display:flex;justify-content:space-between}input[type=range]{width:100%;height:44px;margin:0;cursor:pointer;appearance:none;-webkit-appearance:none;background:linear-gradient(#ffffff90,#ffffff90) center/100% 2px no-repeat}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff}input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff}
+.chat{background:#fff;color:var(--ink);border-radius:22px 22px 4px 22px;padding:26px 28px 20px;font-size:clamp(19px,1.6vw,23px);line-height:1.45;letter-spacing:-.01em;margin-bottom:24px}.chat small{display:block;text-align:right;font-size:14px;color:var(--soft);margin-top:12px;letter-spacing:0}
+
+.foot{background:var(--ink);color:#fff;padding:44px var(--g) 40px}.foot .in{display:flex;flex-wrap:wrap;gap:22px 48px;justify-content:space-between;align-items:center}.foot nav{display:flex;flex-wrap:wrap;gap:6px 28px}.foot nav a{text-decoration:none;padding:10px 0}.foot p{flex-basis:100%;color:#aab4c1;font-size:15px;max-width:none}
+
+@media(max-width:900px){
+.hero{padding-top:0}.hero .wipe{height:auto;aspect-ratio:1/1.02;max-height:74svh;width:100%}.hero .wipe img{object-position:46% 100%}.hero .garis{-webkit-mask:none;mask:none}
+.say{position:static;width:auto;padding:104px var(--g) 30px}.say h1{max-width:9em}.say p{margin:18px 0 24px}
+.cap{bottom:16px;font-size:14px}.knob i{bottom:22%}
+.bar nav{display:none}.top nav{gap:18px;font-size:16px}
+.jasa .in,.cols,.tanya .in,.pesan .in{grid-template-columns:minmax(0,1fr)}
+.model{position:relative;top:0;grid-row:2;max-width:620px;width:100%;margin:auto}.jasa .in>h2{margin:0}
+.dw{grid-template-columns:minmax(0,1fr)}.dw .wipe{position:relative;height:auto;aspect-ratio:1/1;max-height:62dvh}.di{padding:0 var(--g) 28px}.dn{position:fixed;top:14px;right:14px;z-index:4;margin:0}.dn button{background:#fff;border-color:#fff}.di h3{margin-top:26px}
+.pesan .in{align-items:start}
+}
+@media(max-width:380px){.top nav{gap:12px;font-size:15px}.top .logo{font-size:18px;gap:7px}}
+@media(max-width:600px){.fil,.pil{gap:6px}.fil button,.pil span{padding:0 15px;font-size:16px}.tahap li{grid-template-columns:minmax(0,1fr)}.rel{height:36px}.pesan .wa{width:100%;justify-content:center}.tahap .kh p{max-width:none}}
+@media(min-width:901px){.jasa .in{grid-template-rows:auto 1fr}.jasa .model{grid-column:2;grid-row:1/3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.200-1.400A10 10 0 1 0 12 2Zm0 1.800a8.200 8.200 0 1 1-4.300 15.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 0 1 12 3.800ZM8.500 7.300c-.2 0-.5.100-.7.300-.3.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.100.200 1.800 2.900 4.500 3.900 2.200.9 2.700.7 3.200.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200l-.5-.3-1.700-.8c-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300v-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.500Z"/></symbol>
+<symbol id="lg" viewBox="0 0 28 28"><path d="M14 3 3 12v13h11Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M3 12h11M8.500 7.500V25" stroke="currentColor" stroke-width="1.200"/><path d="M14 2.200 25.900 12v13.900H14Z" fill="currentColor"/></symbol></svg>
+
+<header class="hero" id="atas">
+  <div class="top"><a class="logo" href="#atas"><svg aria-hidden="true"><use href="#lg"/></svg>Rangka Rupa</a>
+    <nav aria-label="Utama"><a href="#jasa">Jasa</a><a href="#portfolio">Portfolio</a><a href="#proses">Proses</a></nav></div>
+  <div class="say"><h1>Yang digambar, itu yang dibangun.</h1>
+    <p>Rangka Rupa merancang dan membangun rumah, gedung, dan villa, dari sketsa pertama sampai serah terima kunci.</p>
+    <a class="wa" id="heroWa" data-wa="Halo Rangka Rupa, saya ingin konsultasi soal rencana bangunan saya."><svg aria-hidden="true"><use href="#wa"/></svg>Konsultasi lewat WhatsApp</a></div>
+  <div class="wipe" data-wipe="44" id="heroWipe"><img class="garis" src="img/villa-g.webp" alt="Gambar kerja Villa Saba"><img class="jadi" src="img/villa.webp" alt="Villa Saba setelah jadi: paviliun beratap limasan di tepi kolam saat senja">
+    <p class="cap l">Gambar kerja</p><p class="cap r">Villa Saba, Gianyar</p></div>
+</header>
+
+<div class="bar" id="bar"><a class="logo" href="#atas"><svg aria-hidden="true"><use href="#lg"/></svg>Rangka Rupa</a>
+  <nav aria-label="Menu tetap"><a href="#jasa">Jasa</a><a href="#portfolio">Portfolio</a><a href="#proses">Proses</a><a href="#tanya">Tanya jawab</a></nav>
+  <a class="wa dark" data-wa="Halo Rangka Rupa, saya ingin konsultasi soal rencana bangunan saya."><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></div>
+
+<main>
+<section class="band jasa" id="jasa"><div class="in">
+  <h2>Satu tim untuk setiap lapisan bangunan.</h2>
+  <figure class="model" id="model" aria-hidden="true"></figure>
+  <ul id="jasaList"></ul>
+</div></section>
+
+<section class="band blue kerja" id="portfolio"><div class="in">
+  <div class="kh"><h2>Portfolio</h2><div class="fil" id="fil" role="group" aria-label="Saring portfolio"></div></div>
+  <div class="cols" id="cols"><div></div><div></div></div>
+</div></section>
+
+<section class="band tahap" id="proses"><div class="in">
+  <div class="kh"><h2>Dari chat pertama sampai serah terima.</h2><p>Contoh jadwal rumah dua lantai 180 m², sekitar 32 minggu. Jadwal pasti ditulis di kontrak.</p></div>
+  <ol id="tahap"></ol>
+</div></section>
+
+<section class="band tanya" id="tanya"><div class="in"><h2>Yang sering ditanyakan.</h2><div id="faq"></div></div></section>
+
+<section class="band blue pesan" id="kontak"><div class="in">
+  <h2>Ceritakan rencananya, kami lanjutkan di WhatsApp.</h2>
+  <form id="form">
+    <fieldset><legend>Mau membangun apa?</legend><div class="pil" id="pJenis"></div></fieldset>
+    <fieldset><label class="lab" for="luas"><span>Perkiraan luas bangunan</span><output id="luasO" for="luas"></output></label><input type="range" id="luas" min="0" max="11" value="4"></fieldset>
+    <fieldset><label class="lab" for="kota">Lokasi proyek</label><input type="text" id="kota" placeholder="Contoh: Sleman" autocomplete="address-level2" maxlength="60"></fieldset>
+    <fieldset style="margin:0"><legend>Gambar kerjanya sudah ada?</legend><div class="pil" id="pGambar"></div></fieldset>
+  </form>
+  <div><div class="chat" aria-live="polite"><p id="isi"></p><small>Pesan Anda</small></div>
+    <a class="wa" id="kirim"><svg aria-hidden="true"><use href="#wa"/></svg>Kirim lewat WhatsApp</a></div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="in"><a class="logo" href="#atas"><svg aria-hidden="true"><use href="#lg"/></svg>Rangka Rupa</a>
+  <nav aria-label="Kaki halaman"><a href="#jasa">Jasa</a><a href="#portfolio">Portfolio</a><a href="#proses">Proses</a><a href="#tanya">Tanya jawab</a><a href="#kontak">Kontak</a></nav>
+  <p>Contoh website oleh Devwithsal. Nama usaha, proyek, dan angka di halaman ini fiktif. Semua gambar bangunan adalah render 3D.</p></div></footer>
+
+<dialog id="dlg" aria-labelledby="dN"><div class="dw">
+  <div class="wipe" data-wipe="35" id="dWipe"><img class="garis" alt=""><img class="jadi" alt=""><p class="cap l">Gambar kerja</p><p class="cap r">Bangunan jadi</p></div>
+  <div class="di"><div class="dn"><button id="dPrev" aria-label="Proyek sebelumnya"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4 6 10l6 6"/></svg></button><button id="dNext" aria-label="Proyek berikutnya"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 4 6 6-6 6"/></svg></button><button id="dX" aria-label="Tutup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 4 12 12M16 4 4 16"/></svg></button></div>
+    <h3 id="dN"></h3><p id="dP"></p><dl id="dL"></dl><a class="wa dark" id="dWa"><svg aria-hidden="true"><use href="#wa"/></svg>Tanya proyek seperti ini</a></div>
+</div></dialog>
+
+<script>
+{
+// Isi nomor WhatsApp di sini, format 628xxxxxxxxxx. Selama kosong, tombol membuka WhatsApp tanpa nomor tujuan.
+const NOMOR='';
+const wa=t=>`https://wa.me/${NOMOR}?text=${encodeURIComponent(t)}`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const setWa=(a,t)=>{a.href=wa(t);a.target='_blank';a.rel='noopener'};
+$$('[data-wa]').forEach(a=>setWa(a,a.dataset.wa));
+
+// jasa: w = lapisan berwarna, buka = jarak antar lapisan
+const JASA=[
+ {n:'Bangun baru',d:'Rumah, gedung, atau villa dari lahan kosong sampai siap ditempati. Satu kontrak, satu penanggung jawab di lapangan.',w:[0,1,2,3],buka:1},
+ {n:'Desain dan gambar kerja',d:'Denah, tampak, potongan, dan detail yang bisa langsung dibaca tukang. Anda melihat bentuk akhirnya sebelum satu bata pun dipasang.',w:[],buka:0},
+ {n:'RAB dan izin bangunan',d:'Rincian volume dan harga per pekerjaan, ditambah pengurusan PBG. Anda tahu biaya tiap lapisan sejak awal.',w:[],buka:1},
+ {n:'Pondasi dan struktur',d:'Pondasi, sloof, kolom, balok, dan pelat lantai, dihitung sesuai kondisi tanah dan beban bangunan.',w:[0],buka:1},
+ {n:'Interior',d:'Lantai, plafon, dapur, lemari tanam, dan pencahayaan yang dirancang bersama bangunannya.',w:[1,2],buka:1},
+ {n:'Renovasi dan tambah lantai',d:'Kami periksa dulu kekuatan struktur lama, lalu menambah ruang, mengganti atap, atau mengubah fasad.',w:[2,3],buka:1}];
+$('#jasaList').innerHTML=JASA.map((j,i)=>`<li><button aria-expanded="false" aria-controls="j${i}">${j.n}</button><div><section id="j${i}"><p>${j.d}</p><a data-j="${i}">Tanya soal ${j.n[0].toLowerCase()+j.n.slice(1)}</a></section></div></li>`).join('').replace('soal rAB','soal RAB');
+$$('[data-j]').forEach(a=>setWa(a,`Halo Rangka Rupa, saya mau tanya soal jasa ${JASA[a.dataset.j].n}.`));
+$('#model').innerHTML=[0,1,2,3].map(k=>`<div class="lap"><img src="img/lapis-${k}-g.webp" alt=""><img class="w" src="img/lapis-${k}.webp" alt=""></div>`).join('');
+const laps=$$('.lap'),OPEN=[0,-20,-43,-66],SHUT=[0,-1.5,-15.2,-28.7];
+const pilih=i=>{$$('#jasaList li').forEach((li,k)=>{const on=k===i;li.classList.toggle('on',on);li.firstChild.setAttribute('aria-expanded',on)});
+ const j=JASA[i];laps.forEach((l,k)=>{l.classList.toggle('w1',j.w.includes(k));l.style.transform=`translateY(${(j.buka?OPEN:SHUT)[k]}%)`})};
+$$('#jasaList button').forEach((b,i)=>b.onclick=()=>pilih(i));pilih(0);
+
+// portfolio
+const P=[
+ {id:'rumah1',k:'Rumah',n:'Rumah Roster',l:'Bintaro, Tangerang Selatan',m:'265 m²',t:'8 bulan',s:'2 lantai',j:'Desain, struktur, interior',r:'3/2',c:0,d:'Dinding roster terakota menahan panas sore di sisi barat, tetapi tetap mengalirkan angin ke kamar di lantai atas. Malam hari, dinding itu menyala seperti lentera.'},
+ {id:'gedung1',k:'Gedung',n:'Graha Selaras',l:'Surabaya, Jawa Timur',m:'3.300 m²',t:'18 bulan',s:'9 lantai',j:'Struktur, fasad, lobi',r:'4/5',c:1,d:'Kantor sewa dengan lobi tinggi yang terbuka ke trotoar. Sirip vertikal di seluruh sisi menyaring matahari tanpa menutup pandangan ke luar.'},
+ {id:'villa2',k:'Villa',n:'Villa Lereng',l:'Munduk, Buleleng',m:'290 m²',t:'10 bulan',s:'2 lantai',j:'Desain, struktur, kolam',r:'3/2',c:0,d:'Lantai atas menjorok sekitar enam meter dari basis batu, sehingga pohon dan kontur lereng di bawahnya nyaris tidak diubah.'},
+ {id:'rumah2',k:'Rumah',n:'Rumah Pelana',l:'Lembang, Bandung Barat',m:'165 m²',t:'7 bulan',s:'2 lantai',j:'Desain, bangun, taman',r:'3/2',c:1,d:'Dua massa beratap pelana dihubungkan ruang kaca. Atapnya curam supaya hujan pegunungan cepat turun dan ruang di bawahnya terasa tinggi.'},
+ {id:'gedung2',k:'Gedung',n:'Klinik Lengkung',l:'Sleman, Yogyakarta',m:'1.700 m²',t:'12 bulan',s:'4 lantai',j:'Desain, struktur, interior',r:'3/2',c:0,d:'Sudut bangunan dibuat melengkung agar pintu masuk terlihat dari dua arah jalan. Pita kaca memberi cahaya alami ke ruang tunggu di tiap lantai.'},
+ {id:'villa',k:'Villa',n:'Villa Saba',l:'Gianyar, Bali',m:'420 m²',t:'11 bulan',s:'2 lantai',j:'Desain, bangun, kolam, lanskap',r:'5/4',c:1,d:'Paviliun beratap limasan menghadap kolam 24 meter, dengan sayap kamar dua lantai di belakangnya. Teritisan lebar membuat teras tetap teduh sepanjang hari.'}];
+const cols=$$('#cols>div');
+cols.forEach((c,q)=>c.innerHTML=P.map((p,i)=>p.c!==q?'':`<button class="card" data-i="${i}" data-k="${p.k}"><div class="wipe" style="--r:${p.r}"><img class="garis" src="img/${p.id}-g.webp" alt="" loading="lazy"><img class="jadi" src="img/${p.id}.webp" alt="${p.n}, ${p.k.toLowerCase()} di ${p.l}" loading="lazy"></div><b><em>${p.n}</em></b><span><i style="font-style:normal">${p.l}</i><i style="font-style:normal">${p.m}</i><i style="font-style:normal">${p.t}</i></span></button>`).join(''));
+const cards=$$('.card');let lihat=P.map((_,i)=>i);
+$('#fil').innerHTML=['Semua','Rumah','Gedung','Villa'].map((f,i)=>`<button aria-pressed="${!i}">${f}</button>`).join('');
+$$('#fil button').forEach(b=>b.onclick=()=>{$$('#fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.textContent;cards.forEach(c=>c.hidden=f!=='Semua'&&c.dataset.k!==f);lihat=P.map((_,i)=>i).filter(i=>f==='Semua'||P[i].k===f);bangun()});
+// kartu "terbangun" mengikuti posisi gulir
+const bangun=()=>{const h=innerHeight;for(const c of cards){if(c.hidden)continue;const w=c.firstChild,r=w.getBoundingClientRect();if(r.bottom<-200||r.top>h+400)continue;const p=calm?1:Math.min(1,Math.max(0,(h*.88-r.top)/Math.min(h*.62,r.height+80)));w.style.setProperty('--x',(100-p*100).toFixed(2)+'%');w.style.setProperty('--o',p>0&&p<1?1:0)}};
+let tick=0;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;bangun()})},{passive:true});addEventListener('resize',bangun);bangun();
+
+// penggeser
+$$('[data-wipe]').forEach(w=>{const k=document.createElement('div');k.className='knob';k.tabIndex=0;k.setAttribute('role','slider');k.setAttribute('aria-label','Geser antara gambar kerja dan bangunan jadi');k.setAttribute('aria-valuemin',0);k.setAttribute('aria-valuemax',100);k.innerHTML='<i><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 7-6 6 6 6M17 7l6 6-6 6"/></svg></i>';w.append(k);
+ let x,an;const set=v=>{x=Math.min(97,Math.max(3,v));w.style.setProperty('--x',x+'%');k.setAttribute('aria-valuenow',Math.round(x))};
+ w.main=()=>{cancelAnimationFrame(an);const e=+w.dataset.wipe;if(calm)return set(e);const t0=performance.now();const f=t=>{const p=Math.min(1,Math.max(0,(t-t0-350)/1500)),q=1-(1-p)**3;set(97+(e-97)*q);if(p<1)an=requestAnimationFrame(f)};set(97);an=requestAnimationFrame(f)};
+ k.onpointerdown=e=>{cancelAnimationFrame(an);k.setPointerCapture(e.pointerId);e.preventDefault();k.focus({preventScroll:true})};
+ k.onpointermove=e=>{if(k.hasPointerCapture(e.pointerId)){const r=w.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}};
+ k.onkeydown=e=>{const d={ArrowLeft:-4,ArrowRight:4}[e.key];if(d){cancelAnimationFrame(an);e.preventDefault();e.stopPropagation();set(x+d)}};w.main()});
+
+// detail proyek
+const dlg=$('#dlg');let now=0;
+const isi=i=>{now=i;const p=P[i],[g,j]=$$('#dWipe img');g.src=`img/${p.id}-g.webp`;j.src=`img/${p.id}.webp`;j.alt=p.n;$('#dN').textContent=p.n;$('#dP').textContent=p.d;
+ $('#dL').innerHTML=[['Jenis',p.k+', '+p.s],['Lokasi',p.l],['Luas bangunan',p.m],['Lama pengerjaan',p.t],['Lingkup',p.j]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ setWa($('#dWa'),`Halo Rangka Rupa, saya lihat proyek ${p.n} di website dan ingin tanya untuk proyek serupa.`);$('#dWipe').main();dlg.scrollTop=0};
+const geser=s=>isi(lihat[(lihat.indexOf(now)+s+lihat.length)%lihat.length]);
+cards.forEach(c=>c.onclick=()=>{isi(+c.dataset.i);dlg.showModal();document.documentElement.style.overflow='hidden'});
+$('#dX').onclick=()=>dlg.close();$('#dPrev').onclick=()=>geser(-1);$('#dNext').onclick=()=>geser(1);dlg.onclose=()=>document.documentElement.style.overflow='';
+
+// tahapan: a = minggu mulai (0..32), n = lama
+$('#tahap').innerHTML=[['Chat dan survei','Kami datang mengukur lahan dan mencatat kebutuhan Anda.',0,1,'Minggu 1'],['Gambar dan RAB','Anda menerima denah, tampak 3D, dan rincian biaya per pekerjaan.',1,5,'Minggu 2–6'],['Kontrak dan izin','Harga, jadwal, dan termin tertulis. Pembayaran mengikuti kemajuan pekerjaan.',5,5,'Minggu 6–10'],['Struktur','Pondasi sampai pelat lantai. Laporan foto dikirim setiap minggu.',10,8,'Minggu 11–18'],['Dinding, atap, instalasi','Bangunan tertutup, jalur listrik dan air dites sebelum dirapikan.',17,7,'Minggu 18–24'],['Finishing','Lantai, cat, kusen, dan interior sesuai contoh material yang Anda setujui.',23,8,'Minggu 24–31'],['Serah terima','Kita periksa bersama, lalu masuk masa perawatan enam bulan.',31,1,'Minggu 32']].map(([h,p,a,n,w])=>`<li><div><h3>${h}</h3><p>${p}</p></div><div class="rel${a+n>18?' k':''}" style="--a:${a};--n:${n}"><i></i><span>${w}</span></div></li>`).join('');
+
+$('#faq').innerHTML=[['Berapa biaya bangun per meter?','Tergantung jenis bangunan, kondisi tanah, dan material. Kirim luas dan lokasinya lewat WhatsApp, kami beri kisaran awal. Angka pastinya keluar bersama RAB.'],['Bisa pakai gambar dari arsitek saya?','Bisa. Kami pelajari gambarnya, tandai bagian yang perlu detail tambahan, lalu menyusun RAB dari gambar itu.'],['Kalau di tengah jalan ada perubahan?','Setiap perubahan dihitung dulu selisih biaya dan waktunya. Pekerjaan baru berjalan setelah Anda setuju secara tertulis.'],['Bagaimana saya memantau kalau tinggal di kota lain?','Setiap minggu Anda menerima foto, catatan kemajuan, dan rencana minggu berikutnya lewat WhatsApp. Panggilan video dari lokasi bisa dijadwalkan.'],['Apa yang ditanggung setelah serah terima?','Selama masa perawatan enam bulan, kami memperbaiki cacat pengerjaan tanpa biaya tambahan. Cakupannya tertulis di kontrak.']].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+// penyusun pesan
+const pil=(id,name,a,d)=>$(id).innerHTML=a.map((v,i)=>`<label><input type="radio" id="${name}${i}" name="${name}" value="${v}"${i===d?' checked':''}><span>${v}</span></label>`).join('');
+pil('#pJenis','jenis',['Rumah','Gedung','Villa','Renovasi'],0);pil('#pGambar','gambar',['Belum ada','Sudah ada','Baru sketsa'],0);
+const L=[36,60,90,120,180,250,350,500,800,1500,3000,5000],form=$('#form');
+const tulis=()=>{const f=new FormData(form),j=f.get('jenis'),g=f.get('gambar'),m=L[$('#luas').value].toLocaleString('id-ID')+' m²',k=$('#kota').value.trim();$('#luasO').textContent=m;$('#luas').setAttribute('aria-valuetext',m);
+ const t=`Halo Rangka Rupa, saya ingin ${j==='Renovasi'?'merenovasi bangunan':'membangun '+j.toLowerCase()} sekitar ${m}${k?' di '+k:''}. ${{'Belum ada':'Gambar kerjanya belum ada','Sudah ada':'Gambar kerjanya sudah ada','Baru sketsa':'Saya baru punya sketsa'}[g]}. Boleh konsultasi dulu?`;
+ $('#isi').textContent=t;setWa($('#kirim'),t)};
+form.oninput=tulis;form.onsubmit=e=>{e.preventDefault();$('#kirim').click()};tulis();
+
+// bilah atas: muncul setelah tombol hero lewat, tombolnya sembunyi saat tombol lain terlihat
+const bar=$('#bar');let h=true,z=false;const up=()=>{bar.classList.toggle('on',!h);bar.classList.toggle('quiet',z)};
+const oh=new IntersectionObserver(e=>{h=e[0].isIntersecting;up()},{rootMargin:'-80px 0px 0px'});oh.observe($('.hero'));
+const oz=new IntersectionObserver(e=>{z=e[0].isIntersecting;up()});oz.observe($('#kirim'));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={};document.querySelectorAll('input').forEach(e=>was[e.id]=v(e));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

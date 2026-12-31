@@ -109,6 +109,7 @@ legend { padding: 0; margin-bottom: 8px; font-size: .92rem; }
 .svc .note { font-size: .9rem; margin-top: 20px; }
 .svc-head { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(28px, 5vw, 80px); }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: clamp(30px, 4vw, 56px); }
+.duo .wide { grid-column: 1 / -1; }
 .shot { display: block; text-decoration: none; font-weight: 650; }
 .shot img { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
 .shot span { display: inline-flex; align-items: center; min-height: 44px; }
